@@ -1,0 +1,44 @@
+{
+  "_comment": "Two-level layout: projects -> shells. 'cwd' opens the folder; no command is auto-run. The 'hint' command is PRE-TYPED at the prompt (no newline) so you just hit Enter — set 'prefill':false on a shell to disable that. For WSL/ssh shells use 'shell':'wsl' or a custom 'command'. Colors are the accent shown on each project/shell tab.",
+  "window": { "title": "TermNest", "width": 1280, "height": 800 },
+  "theme": "blue",
+  "font": { "family": "'Cascadia Code', Consolas, monospace", "size": 13 },
+  "_theme_note": "'blue' = Blue Slate Light, 'grey' = Grey Soft, 'dark' = slate. Or pick from the dropdown top-right.",
+  "projects": [
+    {
+      "id": "tessauth",
+      "name": "TessAuth",
+      "color": "#009688",
+      "shells": [
+        { "id": "attest", "name": "attest", "shell": "powershell", "cwd": "C:\\Users\\sridh\\dev\\tessauth-work\\tessattest", "color": "#009688", "hint": ".\\deployTatst.ps1" },
+        { "id": "auth",   "name": "auth",   "shell": "powershell", "cwd": "C:\\Users\\sridh\\dev\\tessauth-work\\tessauth-rtp", "color": "#00897B", "hint": ".\\deployAuth.ps1 -Debug -LogFile out.log -AdminPin 4729" },
+        { "id": "store",  "name": "store",  "shell": "powershell", "cwd": "C:\\Users\\sridh\\dev\\tessauth-work\\tessauth-rtp", "color": "#00BFA5", "hint": ".\\tessauth-store.bat -Debug --lan" },
+        { "id": "relay",  "name": "relay",  "shell": "powershell", "cwd": "C:\\Users\\sridh\\dev\\tessauth-relay", "color": "#009688", "hint": ".\\deploy_relay.ps1" }
+      ]
+    },
+    {
+      "id": "ravpn",
+      "name": "RAVPN",
+      "color": "#2F7D4A",
+      "buttons": [
+        { "label": "● Check VM", "shell": "wsl", "command": "aws ec2 describe-instances --instance-ids i-0123456789abcdef0 --region us-west-1 --query \"Reservations[].Instances[].State.Name\" --output text", "color": "#4285F4" },
+        { "label": "■ Stop VM", "shell": "wsl", "command": "aws ec2 stop-instances --instance-ids i-0123456789abcdef0 --region us-west-1 --query \"StoppingInstances[].CurrentState.Name\" --output text", "color": "#c0392b" },
+        { "label": "▶ Start VM", "shell": "wsl", "command": "aws ec2 start-instances --instance-ids i-0123456789abcdef0 --region us-west-1 --query \"StartingInstances[].CurrentState.Name\" --output text", "color": "#2F7D4A" }
+      ],
+      "shells": [
+        { "id": "sites", "name": "sites", "shell": "powershell", "cwd": "C:\\Users\\sridh\\dev\\ravpn\\ravpn-site-build", "color": "#2F7D4A", "hint": ".\\start_sites.ps1" },
+        { "id": "wsl",   "name": "wsl-netadmin", "shell": "wsl", "cwd": "~", "color": "#2F7D4A", "hint": "netadmin@sri-lt-2026" },
+        { "id": "aws",   "name": "aws-vm", "shell": "wsl", "cwd": "~/ravpn-tf", "color": "#4285F4", "hint": "ssh -i ravpn-key.pem ubuntu@203.0.113.10" }
+      ]
+    },
+    {
+      "id": "misc",
+      "name": "personal",
+      "color": "#F28A1E",
+      "shells": [
+        { "id": "panchang",    "name": "panchang",    "shell": "powershell", "cwd": "C:\\Users\\sridh\\dev\\panchang", "color": "#F28A1E", "hint": ".\\serve.bat" },
+        { "id": "cloudflared", "name": "cloudflared", "shell": "powershell", "cwd": "C:\\Users\\sridh\\dev", "color": "#455A64", "hint": "cloudflared tunnel run 59fbbbbf-6499-404b-aea5-06148cbb6860" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+**/node_modules/
+
+# build artifacts
+*.tgz
+*.vsix
+dist/
+out/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# local config (never commit real layouts with private data)
+layout.yaml
+*.local.yaml

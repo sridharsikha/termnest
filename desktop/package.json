@@ -1,0 +1,27 @@
+{
+  "name": "termnest",
+  "version": "0.10.0",
+  "description": "A two-level tabbed terminal \u2014 top row of projects, sub-row of shells per project. Electron + xterm.js + node-pty.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [
+    "terminal",
+    "electron",
+    "xterm",
+    "tabs",
+    "wsl",
+    "powershell"
+  ],
+  "author": "Sridhar Sikha",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "19.1.9"
+  },
+  "dependencies": {
+    "@xterm/xterm": "^5.5.0",
+    "@xterm/addon-fit": "^0.10.0",
+    "@homebridge/node-pty-prebuilt-multiarch": "0.13.1"
+  }
+}

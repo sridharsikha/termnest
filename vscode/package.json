@@ -1,0 +1,365 @@
+{
+  "name": "termnest",
+  "displayName": "TermNest \u2014 Project Terminal Inventory",
+  "description": "A sidebar tree of your projects and their shells. Click to launch a terminal with the right folder and a pre-typed command. Keeps a human-readable inventory of what every shell does.",
+  "version": "0.8.7",
+  "publisher": "sutra",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sridharsikha/termnest",
+    "directory": "vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/sridharsikha/termnest/issues"
+  },
+  "homepage": "https://github.com/sridharsikha/termnest/tree/main/vscode#readme",
+  "galleryBanner": {
+    "color": "#1A2026",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "terminal",
+    "projects",
+    "inventory",
+    "launcher",
+    "workspace",
+    "wsl",
+    "powershell"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "termnest",
+          "title": "TermNest",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "termnest": [
+        {
+          "id": "termnestTree",
+          "name": "Projects",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "termnest.refresh",
+        "title": "TermNest: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "termnest.openShell",
+        "title": "TermNest: Open Shell"
+      },
+      {
+        "command": "termnest.openAll",
+        "title": "TermNest: Open All Shells in Project",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "termnest.editLayout",
+        "title": "TermNest: Edit layout.yaml",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "termnest.inventory",
+        "title": "TermNest: Show Inventory",
+        "icon": "$(list-flat)"
+      },
+      {
+        "command": "termnest.addProject",
+        "title": "TermNest: Add Project",
+        "icon": "$(add)"
+      },
+      {
+        "command": "termnest.addShell",
+        "title": "TermNest: Add Shell",
+        "icon": "$(add)"
+      },
+      {
+        "command": "termnest.editShell",
+        "title": "TermNest: Edit Shell",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "termnest.deleteItem",
+        "title": "TermNest: Delete",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "termnest.openPanel",
+        "title": "TermNest: Open Board (colored view)",
+        "icon": "$(layout)"
+      },
+      {
+        "command": "termnest.about",
+        "title": "TermNest: About / Version",
+        "icon": "$(info)"
+      },
+      {
+        "command": "termnest.run",
+        "title": "Run",
+        "icon": "$(play)"
+      },
+      {
+        "command": "termnest.projUp",
+        "title": "Move project up",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "termnest.projDown",
+        "title": "Move project down",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "termnest.tabUp",
+        "title": "Move tab up",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "termnest.tabDown",
+        "title": "Move tab down",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "termnest.tabMove",
+        "title": "Move tab to another project",
+        "icon": "$(arrow-swap)"
+      },
+      {
+        "command": "termnest.customizeColors",
+        "title": "TermNest: Customize Colors",
+        "category": "TermNest"
+      },
+      {
+        "command": "termnest.switchLayout",
+        "title": "TermNest: Switch Layout",
+        "category": "TermNest",
+        "icon": "$(versions)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "termnest.openPanel",
+          "when": "view == termnestTree",
+          "group": "navigation@0"
+        },
+        {
+          "command": "termnest.switchLayout",
+          "when": "view == termnestTree",
+          "group": "navigation@1"
+        },
+        {
+          "command": "termnest.addProject",
+          "when": "view == termnestTree",
+          "group": "navigation@1"
+        },
+        {
+          "command": "termnest.inventory",
+          "when": "view == termnestTree",
+          "group": "navigation@2"
+        },
+        {
+          "command": "termnest.editLayout",
+          "when": "view == termnestTree",
+          "group": "navigation@3"
+        },
+        {
+          "command": "termnest.refresh",
+          "when": "view == termnestTree",
+          "group": "navigation@4"
+        },
+        {
+          "command": "termnest.about",
+          "when": "view == termnestTree",
+          "group": "navigation@5"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "termnest.openAll",
+          "when": "view == termnestTree && viewItem == project",
+          "group": "inline@0"
+        },
+        {
+          "command": "termnest.projUp",
+          "when": "view == termnestTree && viewItem == project",
+          "group": "inline@1"
+        },
+        {
+          "command": "termnest.projDown",
+          "when": "view == termnestTree && viewItem == project",
+          "group": "inline@2"
+        },
+        {
+          "command": "termnest.addShell",
+          "when": "view == termnestTree && viewItem == project",
+          "group": "inline@3"
+        },
+        {
+          "command": "termnest.run",
+          "when": "view == termnestTree && viewItem == shell",
+          "group": "inline@0"
+        },
+        {
+          "command": "termnest.tabUp",
+          "when": "view == termnestTree && viewItem == shell",
+          "group": "inline@1"
+        },
+        {
+          "command": "termnest.tabDown",
+          "when": "view == termnestTree && viewItem == shell",
+          "group": "inline@2"
+        },
+        {
+          "command": "termnest.tabMove",
+          "when": "view == termnestTree && viewItem == shell",
+          "group": "inline@3"
+        },
+        {
+          "command": "termnest.editShell",
+          "when": "view == termnestTree && viewItem == shell",
+          "group": "inline@4"
+        },
+        {
+          "command": "termnest.addShell",
+          "when": "view == termnestTree && viewItem == project",
+          "group": "1_modify@0"
+        },
+        {
+          "command": "termnest.editShell",
+          "when": "view == termnestTree && viewItem == shell",
+          "group": "1_modify@0"
+        },
+        {
+          "command": "termnest.tabMove",
+          "when": "view == termnestTree && viewItem == shell",
+          "group": "1_modify@1"
+        },
+        {
+          "command": "termnest.deleteItem",
+          "when": "view == termnestTree && viewItem == project",
+          "group": "9_danger@0"
+        },
+        {
+          "command": "termnest.deleteItem",
+          "when": "view == termnestTree && viewItem == shell",
+          "group": "9_danger@0"
+        }
+      ]
+    },
+    "colors": [
+      {
+        "id": "termnest.teal",
+        "description": "TermNest teal",
+        "defaults": {
+          "dark": "#00BFA5",
+          "light": "#009688",
+          "highContrast": "#00BFA5",
+          "highContrastLight": "#009688"
+        }
+      },
+      {
+        "id": "termnest.green",
+        "description": "TermNest green",
+        "defaults": {
+          "dark": "#2FA85A",
+          "light": "#2F7D4A",
+          "highContrast": "#2FA85A",
+          "highContrastLight": "#2F7D4A"
+        }
+      },
+      {
+        "id": "termnest.blue",
+        "description": "TermNest blue",
+        "defaults": {
+          "dark": "#378ADD",
+          "light": "#2563C9",
+          "highContrast": "#378ADD",
+          "highContrastLight": "#2563C9"
+        }
+      },
+      {
+        "id": "termnest.purple",
+        "description": "TermNest purple",
+        "defaults": {
+          "dark": "#8A4FBE",
+          "light": "#8A4FBE",
+          "highContrast": "#8A4FBE"
+        }
+      },
+      {
+        "id": "termnest.amber",
+        "description": "TermNest amber",
+        "defaults": {
+          "dark": "#EF9F27",
+          "light": "#C08A2A",
+          "highContrast": "#EF9F27",
+          "highContrastLight": "#C08A2A"
+        }
+      },
+      {
+        "id": "termnest.coral",
+        "description": "TermNest coral",
+        "defaults": {
+          "dark": "#D85A30",
+          "light": "#C0392B",
+          "highContrast": "#D85A30",
+          "highContrastLight": "#C0392B"
+        }
+      },
+      {
+        "id": "termnest.pink",
+        "description": "TermNest pink",
+        "defaults": {
+          "dark": "#D4537E",
+          "light": "#B03060",
+          "highContrast": "#D4537E",
+          "highContrastLight": "#B03060"
+        }
+      },
+      {
+        "id": "termnest.gray",
+        "description": "TermNest gray",
+        "defaults": {
+          "dark": "#8896a4",
+          "light": "#6B7280",
+          "highContrast": "#8896a4",
+          "highContrastLight": "#6B7280"
+        }
+      }
+    ],
+    "configuration": {
+      "title": "TermNest",
+      "properties": {
+        "termnest.layoutPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to your layout.yaml or layout.json. If empty, TermNest looks for .termnest/layout.yaml (or .json) in your home directory, then a layout.yaml/.json in the workspace root."
+        },
+        "termnest.openBoardOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the colored Board view automatically when VS Code starts."
+        }
+      }
+    }
+  }
+}
