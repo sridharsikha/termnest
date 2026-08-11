@@ -224,10 +224,15 @@ function makeTerm(key, spec) {
 
         // PSReadLine does NOT implement bracketed paste (PSReadLine#1471) and
         // scrambles/reverses multi-line pastes (PSReadLine#829). No byte sequence
-        // we send can fix that — so for PowerShell we collapse multi-line blocks
-        // to a single line regardless of which paste key was used. Ctrl+Shift+V
-        // forces the same behavior everywhere.
-        const mustJoin = joinLines || (isMultiline && isPwsh);
+        // we send can fix that — so for PowerShell ONLY we collapse multi-line
+        // blocks to a single line regardless of which paste key was used.
+        //
+        // We do NOT force the join for Ctrl+Shift+V anymore. In a bracketed-paste
+        // shell (bash, zsh, pwsh 7.2+ over SSH/WSL) joining with "; " destroys
+        // heredocs (the terminator gets ";"-joined so the shell hangs at its ">"
+        // continuation prompt) and Python indentation. Both paste keys now go in
+        // verbatim everywhere except PowerShell.
+        const mustJoin = isMultiline && isPwsh;
 
         if (mustJoin) {
           const joined = clean.split("\n")

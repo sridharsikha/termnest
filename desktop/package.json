@@ -1,6 +1,6 @@
 {
   "name": "termnest",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "description": "A two-level tabbed terminal \u2014 top row of projects, sub-row of shells per project. Electron + xterm.js + node-pty.",
   "main": "src/main.js",
   "scripts": {

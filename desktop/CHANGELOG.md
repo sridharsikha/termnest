@@ -1,5 +1,13 @@
 # TermNest (desktop) — Changelog
 
+## 0.10.1
+- **Fixed: multi-line paste with Ctrl+Shift+V was flattened.** Ctrl+Shift+V unconditionally
+  collapsed a multi-line block to one line joined with "; ", even in bash/WSL/SSH tabs. That
+  broke heredocs (the terminator got ";"-joined, so the shell hung at its ">" continuation
+  prompt) and stripped Python indentation. The join is now applied ONLY for PowerShell (whose
+  PSReadLine genuinely can't take bracketed paste); every other shell receives the paste
+  verbatim via bracketed-paste markers, on both Ctrl+V and Ctrl+Shift+V.
+
 ## 0.10.0
 - **Port status on the Dashboard.** Declare a project's ports in layout.yaml and the dashboard
   shows a live badge for each — filled green = listening, hollow = down. Checked by a real TCP
